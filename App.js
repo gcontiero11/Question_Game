@@ -1,20 +1,35 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState, useEffect } from 'react';
+import { initDatabase } from './database';
+import { LoadingScreen, HomeScreen, GameScreen } from './screens';
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Olá</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+  const [dbReady, setDbReady] = useState(false);
+  const [gameStarted, setGameStarted] = useState(false);
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+  // Inicializa o banco de dados
+  useEffect(() => {
+    const init = async () => {
+      try {
+        await initDatabase();
+        setDbReady(true);
+      } catch (error) {
+        console.error('Erro ao inicializar banco de dados:', error);
+      }
+    };
+
+    init();
+  }, []);
+
+  // Tela de carregamento
+  if (!dbReady) {
+    return <LoadingScreen />;
+  }
+
+  // Tela do jogo
+  if (gameStarted) {
+    return <GameScreen onEndGame={() => setGameStarted(false)} />;
+  }
+
+  // Tela inicial
+  return <HomeScreen onStartGame={() => setGameStarted(true)} />;
+}
