@@ -11,9 +11,8 @@ export default function EndGameModal({
 }) {
   const porcentagem = Math.round((acertos / totalPerguntas) * 100);
 
-  let emoji, mensagem, cor;
+  let mensagem, cor;
   if (porcentagem >= 80) {
-    emoji = "🏆";
     mensagem = "Excelente!";
     cor = "#F1C40F";
   } else if (porcentagem >= 50) {
@@ -31,8 +30,7 @@ export default function EndGameModal({
           {/* Barra roxa no topo */}
           <View style={EndGameModalStyles.topBar} />
 
-          {/* Emoji e título */}
-          {emoji ? <Text style={EndGameModalStyles.emoji}>{emoji}</Text> : null}
+          {/* Título */}
           <Text style={EndGameModalStyles.title}>Fim do Jogo!</Text>
 
           {/* Resultado */}

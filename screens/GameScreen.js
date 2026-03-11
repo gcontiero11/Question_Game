@@ -236,36 +236,28 @@ export default function GameScreen({ onEndGame }) {
   // Renderiza a tela de fim de jogo
   const renderEndGame = () => {
     const porcentagem = Math.round((acertos / TOTAL_PERGUNTAS) * 100);
-    let emoji, mensagem, cor;
+    let mensagem, cor;
 
     if (porcentagem >= 80) {
-      emoji = "🏆";
       mensagem = "Excelente!";
       cor = "#F1C40F";
     } else if (porcentagem >= 50) {
-      emoji = "";
       mensagem = "Bom trabalho!";
       cor = "#27AE60";
     } else {
-      emoji = "";
       mensagem = "Continue praticando!";
       cor = "#E74C3C";
     }
 
     return (
       <View style={gameStyles.endGameContainer}>
-        {/* Barra roxa */}
         <View style={gameStyles.endGameBar} />
-        {/* Emoji */}
-        {emoji && <Text style={gameStyles.endGameEmoji}>{emoji}</Text>}
-        {/* Título */}
         <Text style={gameStyles.endGameTitle}>Fim do Jogo!</Text>
-        {/* Resultado */}
         <Text style={gameStyles.endGameResult}>Você acertou</Text>
         <Text style={[gameStyles.endGameScore, { color: cor }]}>
           {acertos} de {TOTAL_PERGUNTAS}
         </Text>
-        <Text style={gameStyles.endGameMessage}>{mensagem}</Text>F{/* Botões */}
+        <Text style={gameStyles.endGameMessage}>{mensagem}</Text>
         <Pressable style={gameStyles.primaryButton} onPress={reiniciarJogo}>
           <Text style={gameStyles.primaryButtonText}>Jogar Novamente</Text>
         </Pressable>
